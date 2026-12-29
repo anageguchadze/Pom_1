@@ -22,4 +22,9 @@ public abstract class BasePage {
         element.clear();
         element.sendKeys(text);
     }
+
+    protected void click(By locator){
+        WebElement element = wait.until(ExpectedConditions.elementToBeClickable(locator));
+        element.click();
+    }
 }
