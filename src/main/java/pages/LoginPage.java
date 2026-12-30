@@ -20,8 +20,8 @@ public class LoginPage extends BasePage {
     }
 
     public void submit(String username, String password){
-        type(usernameField, username);
-        type(passwordField, password);
+        sendKeys(usernameField, username);
+        sendKeys(passwordField, password);
         click(loginButton);
     }
 }

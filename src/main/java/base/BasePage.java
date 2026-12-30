@@ -17,14 +17,27 @@ public abstract class BasePage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
-    protected void type(By locator, String text){
-        WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+    private WebElement visibilityOfElementLocated(By locator){
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }
+
+    private WebElement clear(By locator){
+        WebElement element = visibilityOfElementLocated(locator);
         element.clear();
-        element.sendKeys(text);
+        return element;
+    }
+
+
+    protected void sendKeys(By locator, String text){
+        clear(locator).sendKeys(text);
     }
 
     protected void click(By locator){
         WebElement element = wait.until(ExpectedConditions.elementToBeClickable(locator));
         element.click();
+    }
+
+    protected String getText(By locator){
+        return visibilityOfElementLocated(locator).getText();
     }
 }
